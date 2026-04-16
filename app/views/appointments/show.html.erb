@@ -1,0 +1,115 @@
+<% content_for :title, "Cita del #{friendly_date(@appointment.date)} — VetClinic" %>
+
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><%= link_to "Citas", appointments_path %></li>
+    <li class="breadcrumb-item active"><%= friendly_datetime(@appointment.date) %></li>
+  </ol>
+</nav>
+
+<div class="card shadow-sm border-0 mb-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <h1 class="card-title mb-0">
+        <i class="bi bi-calendar-check-fill text-primary me-2"></i>Cita
+      </h1>
+      <%= status_badge(@appointment) %>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="d-flex align-items-center mb-3">
+          <i class="bi bi-calendar3 text-secondary me-3 fs-5"></i>
+          <div>
+            <small class="text-muted d-block">Fecha</small>
+            <strong><%= friendly_datetime(@appointment.date) %></strong>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="d-flex align-items-center mb-3">
+          <i class="bi bi-chat-text-fill text-secondary me-3 fs-5"></i>
+          <div>
+            <small class="text-muted d-block">Motivo</small>
+            <strong><%= @appointment.reason %></strong>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="d-flex align-items-center">
+          <span class="me-3 fs-4"><%= species_emoji(@appointment.pet.species) %></span>
+          <div>
+            <small class="text-muted d-block">Mascota</small>
+            <strong>
+              <%= link_to @appointment.pet.name, @appointment.pet, class: "text-decoration-none" %>
+            </strong>
+            <small class="text-muted">
+              (<%= @appointment.pet.species %> · Dueño:
+              <%= link_to full_name(@appointment.pet.owner), @appointment.pet.owner, class: "text-decoration-none" %>)
+            </small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="d-flex align-items-center">
+          <i class="bi bi-clipboard2-pulse-fill text-secondary me-3 fs-5"></i>
+          <div>
+            <small class="text-muted d-block">Veterinario</small>
+            <strong>
+              <%= link_to "Dr. #{full_name(@appointment.vet)}", @appointment.vet, class: "text-decoration-none" %>
+            </strong>
+            <small class="text-muted">(<%= @appointment.vet.specialization %>)</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h4 class="mb-3">
+  <i class="bi bi-prescription2 text-primary me-2"></i>Tratamientos
+  <span class="badge rounded-pill bg-info ms-1"><%= @appointment.treatments.size %></span>
+</h4>
+
+<% if @appointment.treatments.any? %>
+  <div class="row g-3">
+    <% @appointment.treatments.each do |treatment| %>
+      <div class="col-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">
+                <i class="bi bi-capsule text-success me-1"></i> <%= treatment.name %>
+              </h5>
+              <small class="text-muted">
+                <i class="bi bi-clock me-1"></i><%= friendly_datetime(treatment.administered_at) %>
+              </small>
+            </div>
+
+            <div class="row g-2 mt-2">
+              <div class="col-md-4">
+                <small class="text-muted d-block">Medicamento</small>
+                <span class="badge bg-light text-dark border"><%= treatment.medication %></span>
+              </div>
+              <div class="col-md-4">
+                <small class="text-muted d-block">Dosis</small>
+                <span class="badge bg-light text-dark border"><%= treatment.dosage %></span>
+              </div>
+            </div>
+
+            <% if treatment.notes.present? %>
+              <div class="mt-3 p-3 bg-light rounded">
+                <small class="text-muted d-block mb-1"><i class="bi bi-journal-text me-1"></i>Notas clínicas</small>
+                <p class="mb-0 small"><%= treatment.notes %></p>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="alert alert-light border text-center">
+    <i class="bi bi-info-circle me-1"></i> No se registraron tratamientos para esta cita.
+  </div>
+<% end %>

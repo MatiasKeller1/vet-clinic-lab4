@@ -1,43 +1,31 @@
 module ApplicationHelper
-  # Fecha legible: "15 de marzo de 2026"
-  MESES = %w[enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre].freeze
-
+  # Fecha legible: "March 15, 2026"
   def friendly_date(date)
     return "—" if date.blank?
-    "#{date.day} de #{MESES[date.month - 1]} de #{date.year}"
+    date.strftime("%B %d, %Y")
   end
 
-  # Fecha con hora: "15 de marzo de 2026 a las 10:30"
+  # Fecha con hora: "March 15, 2026 at 10:30"
   def friendly_datetime(datetime)
     return "—" if datetime.blank?
-    "#{datetime.day} de #{MESES[datetime.month - 1]} de #{datetime.year} a las #{datetime.strftime('%H:%M')}"
+    datetime.strftime("%B %d, %Y at %H:%M")
   end
 
-  # Badge de Bootstrap con color y texto en español.
+  # Badge de Bootstrap con color según el status del appointment.
   def status_badge(appointment)
-    config = {
-      "scheduled"   => { label: "Agendada",    color: "primary" },
-      "in_progress" => { label: "En progreso",  color: "warning text-dark" },
-      "completed"   => { label: "Completada",   color: "success" },
-      "cancelled"   => { label: "Cancelada",    color: "secondary" }
+    colors = {
+      "scheduled"   => "primary",
+      "in_progress" => "warning text-dark",
+      "completed"   => "success",
+      "cancelled"   => "secondary"
     }
 
-    item = config[appointment.status] || { label: appointment.status, color: "light" }
-    content_tag(:span, item[:label], class: "badge rounded-pill bg-#{item[:color]}")
+    badge_class = colors[appointment.status] || "light"
+    content_tag(:span, appointment.status.humanize, class: "badge rounded-pill bg-#{badge_class}")
   end
 
-  # Nombre completo.
+  # Nombre completo de un owner o vet.
   def full_name(person)
     "#{person.first_name} #{person.last_name}"
-  end
-
-  # Emoji según especie.
-  def species_emoji(species)
-    case species
-    when "Dog"    then "🐕"
-    when "Cat"    then "🐈"
-    when "Rabbit" then "🐇"
-    else "🐾"
-    end
   end
 end

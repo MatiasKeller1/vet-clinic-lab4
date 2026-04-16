@@ -7,7 +7,7 @@
     <button class="navbar-toggler" type="button"
             data-bs-toggle="collapse" data-bs-target="#mainNav"
             aria-controls="mainNav" aria-expanded="false"
-            aria-label="Alternar navegación">
+            aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
@@ -15,22 +15,22 @@
       <ul class="navbar-nav ms-auto">
         <li class="nav-item">
           <%= link_to owners_path, class: "nav-link #{'active' if controller_name == 'owners'}" do %>
-            <i class="bi bi-people-fill me-1"></i> Dueños
+            <i class="bi bi-people-fill me-1"></i> Owners
           <% end %>
         </li>
         <li class="nav-item">
           <%= link_to pets_path, class: "nav-link #{'active' if controller_name == 'pets'}" do %>
-            <i class="bi bi-github me-1"></i> Mascotas
+            <i class="bi bi-github me-1"></i> Pets
           <% end %>
         </li>
         <li class="nav-item">
           <%= link_to vets_path, class: "nav-link #{'active' if controller_name == 'vets'}" do %>
-            <i class="bi bi-clipboard2-pulse-fill me-1"></i> Veterinarios
+            <i class="bi bi-clipboard2-pulse-fill me-1"></i> Vets
           <% end %>
         </li>
         <li class="nav-item">
           <%= link_to appointments_path, class: "nav-link #{'active' if controller_name == 'appointments'}" do %>
-            <i class="bi bi-calendar-check-fill me-1"></i> Citas
+            <i class="bi bi-calendar-check-fill me-1"></i> Appointments
           <% end %>
         </li>
       </ul>

@@ -2,7 +2,7 @@
 
 <nav aria-label="breadcrumb" class="mb-3">
   <ol class="breadcrumb">
-    <li class="breadcrumb-item"><%= link_to "Mascotas", pets_path %></li>
+    <li class="breadcrumb-item"><%= link_to "Pets", pets_path %></li>
     <li class="breadcrumb-item active"><%= @pet.name %></li>
   </ol>
 </nav>
@@ -10,7 +10,12 @@
 <div class="card shadow-sm border-0 mb-4">
   <div class="card-body">
     <h1 class="card-title mb-3">
-      <%= species_emoji(@pet.species) %> <%= @pet.name %>
+      <% if @pet.species == "Dog" %>🐕
+      <% elsif @pet.species == "Cat" %>🐈
+      <% elsif @pet.species == "Rabbit" %>🐇
+      <% else %>🐾
+      <% end %>
+      <%= @pet.name %>
       <small class="text-muted fs-5">(<%= @pet.species %>)</small>
     </h1>
 
@@ -19,7 +24,7 @@
         <div class="d-flex align-items-center">
           <i class="bi bi-tag-fill text-secondary me-3 fs-5"></i>
           <div>
-            <small class="text-muted d-block">Raza</small>
+            <small class="text-muted d-block">Breed</small>
             <strong><%= @pet.breed %></strong>
           </div>
         </div>
@@ -28,7 +33,7 @@
         <div class="d-flex align-items-center">
           <i class="bi bi-calendar-heart-fill text-secondary me-3 fs-5"></i>
           <div>
-            <small class="text-muted d-block">Fecha de nacimiento</small>
+            <small class="text-muted d-block">Date of Birth</small>
             <strong><%= friendly_date(@pet.date_of_birth) %></strong>
           </div>
         </div>
@@ -37,7 +42,7 @@
         <div class="d-flex align-items-center">
           <i class="bi bi-speedometer text-secondary me-3 fs-5"></i>
           <div>
-            <small class="text-muted d-block">Peso</small>
+            <small class="text-muted d-block">Weight</small>
             <strong><%= @pet.weight %> kg</strong>
           </div>
         </div>
@@ -49,7 +54,7 @@
     <div class="d-flex align-items-center">
       <i class="bi bi-person-fill text-secondary me-3 fs-5"></i>
       <div>
-        <small class="text-muted d-block">Dueño</small>
+        <small class="text-muted d-block">Owner</small>
         <strong><%= link_to full_name(@pet.owner), @pet.owner, class: "text-decoration-none" %></strong>
       </div>
     </div>
@@ -57,7 +62,7 @@
 </div>
 
 <h4 class="mb-3">
-  <i class="bi bi-calendar-check text-primary me-2"></i>Citas
+  <i class="bi bi-calendar-check text-primary me-2"></i>Appointments
   <span class="badge rounded-pill bg-info ms-1"><%= @pet.appointments.size %></span>
 </h4>
 
@@ -67,10 +72,10 @@
       <table class="table table-hover align-middle mb-0">
         <thead class="table-light">
           <tr>
-            <th>Fecha</th>
-            <th>Veterinario</th>
-            <th>Motivo</th>
-            <th>Estado</th>
+            <th>Date</th>
+            <th>Vet</th>
+            <th>Reason</th>
+            <th>Status</th>
           </tr>
         </thead>
         <tbody>
@@ -91,6 +96,6 @@
   </div>
 <% else %>
   <div class="alert alert-light border text-center">
-    <i class="bi bi-info-circle me-1"></i> Esta mascota no tiene citas registradas.
+    <i class="bi bi-info-circle me-1"></i> This pet has no appointments on record.
   </div>
 <% end %>
